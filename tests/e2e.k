@@ -36,5 +36,6 @@ fn main() {
     assert(kv_version::history(log, "ns/a", 0, 7, 2, out) == 0 && out.len == 2 && out[0].revision == 7 && out[1].deleted);
     assert(kv_version::history(log, "ns/a", 2, 5, 2, out) == 0 && out.len == 1 && out[0].deleted);
     assert(kv_version::history(log, "ns/a", 5, 4, 2, out) == 1 && out.len == 1);
+    for rc in 10 { assert(kv_version::version_diagnostic(rc).len > 0); }
     assert(kv_version::version_diagnostic(9) == "history expired"); print("E2E OK");
 }
